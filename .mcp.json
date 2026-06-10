@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "saras-robot": {
+      "command": "python3",
+      "args": ["servers/robot_server.py"]
+    }
+  }
+}
