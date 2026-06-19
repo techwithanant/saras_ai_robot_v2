@@ -14,6 +14,24 @@ motors and a camera as tools.
 - `hardware/motor.py` — simple serial driver for a motor controller
   (ESP32/Arduino over USB)
 
+## Hardware 
+Hardware
+
+- Raspberry Pi 4B
+- Raspberry Pi Camera Module 3
+- LDROBOT LD06 LiDAR
+- DFRobot VL53L7CX Time-of-Flight Sensor (8x8 grid)
+- JGA25 DC Motors with Encoders (x4)
+- ESP32 Microcontroller
+- Dual Channel H-Bridge Motor Driver (DC 5-12V, 0-30A)
+- 18650 Li-ion Cells in 3S2P configuration with BMS
+- 7-inch HDMI Display
+- USB Omnidirectional Microphone
+- USB Speaker
+- USB Webcam (lens + PCB only, housing removed)
+- 3D Printed Chassis (designed in Fusion 360)
+- Heat Set Inserts
+
 ## Hardware assumptions
 
 - A Raspberry Pi (any model with USB + camera connector)
