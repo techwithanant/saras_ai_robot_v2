@@ -15,7 +15,6 @@ motors and a camera as tools.
   (ESP32/Arduino over USB)
 
 ## Hardware 
-Hardware
 
 - Raspberry Pi 4B
 - Raspberry Pi Camera Module 3
