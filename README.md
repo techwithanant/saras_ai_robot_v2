@@ -54,7 +54,7 @@ driver (e.g. L298N) — that part is up to you.
 
 1. Install dependencies:
    ```bash
-   pip install pyserial mcp pillow
+   pip install pyserial "mcp<2" pillow
    ```
 
 2. Check your serial port (usually `/dev/ttyUSB0` or `/dev/ttyACM0`) and
