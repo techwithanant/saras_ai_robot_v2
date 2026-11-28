@@ -12,6 +12,8 @@ Tools:
 Usage:
   python3 servers/robot_server.py
 """
+import os
+import signal
 import subprocess
 import sys
 import time
@@ -68,8 +70,10 @@ def move(direction: str, speed: int = 150, duration: float = 0.0) -> str:
     dispatch[direction](speed)
 
     if duration > 0:
-        time.sleep(duration)
-        r.stop()
+        try:
+            time.sleep(duration)
+        finally:
+            r.stop()  # also runs if the server is interrupted mid-move
         return f"Moved {direction} at speed {speed} for {duration}s then stopped"
 
     return f"Moving {direction} at speed {speed} (call stop() to halt)"
@@ -119,5 +123,20 @@ def capture_image() -> str:
 
 # ── Entry point ────────────────────────────────────────────────────────────
 
+def _stop_on_sigterm(signum, frame):
+    # Python's default SIGTERM handling exits without running finally blocks,
+    # so a move(duration=0) would keep the motors running. Stop, then exit.
+    if _robot is not None:
+        _robot.stop()
+    os._exit(0)
+
+
 if __name__ == "__main__":
-    mcp.run(transport="stdio")
+    signal.signal(signal.SIGTERM, _stop_on_sigterm)
+    try:
+        mcp.run(transport="stdio")
+    finally:
+        # The client closing stdin (normal MCP shutdown) ends the server;
+        # a move(duration=0) would otherwise keep the motors running.
+        if _robot is not None:
+            _robot.stop()
